@@ -1,0 +1,25 @@
+{
+  "name": "claude-broker-api-skills",
+  "description": "Free Claude Code skills for connecting trading code to Interactive Brokers, Alpaca and Schwab safely: current APIs, logins and tokens, rate limits, and order reconciliation.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "broker-apis",
+      "source": "./plugins/broker-apis",
+      "description": "6 skills: ibkr-tws-api, ibkr-web-api, alpaca-api, schwab-api, rate-limits and order-reconciliation, with a tested pacing planner and a positions reconciler.",
+      "category": "development",
+      "tags": [
+        "interactive-brokers",
+        "ibkr",
+        "alpaca",
+        "schwab",
+        "trading-bot",
+        "broker-api",
+        "rate-limits"
+      ]
+    }
+  ]
+}

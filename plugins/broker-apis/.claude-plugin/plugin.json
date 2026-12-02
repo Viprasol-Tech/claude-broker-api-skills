@@ -1,0 +1,28 @@
+{
+  "name": "broker-apis",
+  "displayName": "Broker APIs",
+  "version": "1.0.0",
+  "description": "Claude Code skills for connecting trading bots to brokers as they work in late 2026: Interactive Brokers TWS API with ib_async (IBC retired, OVERNIGHT ending), the IBKR Web API sessions and reply flow, Alpaca orders, 24/5 trading, data plans and the end of the PDT rule, the Schwab Trader API weekly OAuth login with schwab-py, broker rate limits with a pacing planner, and order reconciliation with a positions checker.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-broker-api-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-broker-api-skills",
+  "license": "MIT",
+  "keywords": [
+    "interactive-brokers",
+    "ibkr",
+    "ib-async",
+    "tws-api",
+    "alpaca",
+    "schwab",
+    "schwab-py",
+    "trading-bot",
+    "broker-api",
+    "rate-limiting",
+    "order-management",
+    "claude-code-skills"
+  ]
+}
