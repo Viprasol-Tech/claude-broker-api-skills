@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Broker API Skills: Claude Code skills for connecting trading bots to Interactive Brokers, Alpaca and Schwab." width="100%">
 
-### Claude Code skills for connecting trading bots to brokers, current to late 2026
+# Claude Broker API Skills: Interactive Brokers, Alpaca and Schwab
+
+Claude Code skills for connecting trading bots to brokers, current to late 2026.
 
 **Interactive Brokers (TWS and Web API) · Alpaca · Schwab · rate limits · order reconciliation**<br>
 IBC retired, ib_insync archived, IBKR's OVERNIGHT ends 6 Dec, the PDT rule is gone, Schwab logs you out weekly. Your bot needs to know.
@@ -13,7 +15,7 @@ IBC retired, ib_insync archived, IBKR's OVERNIGHT ends 6 Dec, the PDT rule is go
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-broker-api-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-broker-api-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -64,7 +66,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-broker-api-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -102,6 +112,30 @@ the first 60 go out immediately; then the limits pace the rest
 ```
 
 `pacing.py check` replays your own request log and lists every violation.
+
+## ❓ Questions people ask
+
+### Why does the Schwab API return invalid_client after a week?
+
+Schwab's refresh token lasts 7 days according to the schwab-py docs. After that the API returns `invalid_client` until a person logs in through the browser again. The access token lasts 30 minutes and the client refreshes it automatically. These lifetimes could not be verified on Schwab's own login-gated pages.
+[More on this](plugins/broker-apis/skills/schwab-api/SKILL.md)
+
+### Is the pattern day trader rule gone for Alpaca accounts?
+
+Alpaca's intraday-margin page says the PDT definition and the $25,000 minimum have been eliminated. FINRA Regulatory Notice 26-10 replaced the rule, effective 4 June 2026, and firms may phase in until 20 October 2027. Some older Alpaca pages still mention day-trade counts, so trust the account's own API flags.
+[More on this](plugins/broker-apis/skills/alpaca-api/SKILL.md)
+
+### Why does my IBKR Web API session keep dropping?
+
+Call `/tickle` about once a minute, because the IBKR Web API session times out after about 6 minutes without traffic. A session also lasts at most 24 hours. Only one brokerage session per username is allowed across all IBKR platforms, so logging in on the phone or TWS can knock the API session out.
+[More on this](plugins/broker-apis/skills/ibkr-web-api/SKILL.md)
+
+### What do IBKR TWS API errors 10197 and 354 mean for market data?
+
+Error 10197 means no market data during a competing session: live and paper are logged in at the same time, and the other session holds the data. Errors 354 and 10089 mean market data is not subscribed, so buy the subscription or use delayed data.
+[More on this](plugins/broker-apis/skills/ibkr-tws-api/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
